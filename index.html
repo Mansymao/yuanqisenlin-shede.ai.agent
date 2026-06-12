@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>元气森林（北京）食品科技集团有限公司 — 2026年度奖补项目申报清单</title>
+<style>
+:root {
+    --primary: #1a3a5c;
+    --primary-light: #2d5f8a;
+    --accent: #e8943a;
+    --accent-light: #f5b971;
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --text-light: #6c7a89;
+    --border: #dce3ec;
+    --success: #27ae60;
+    --warning: #f39c12;
+    --info: #3498db;
+    --danger: #e74c3c;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+.container { max-width: 1400px; margin: 0 auto; padding: 0 24px 60px; }
+.header { position: sticky; top: 0; z-index: 100; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; padding: 22px 0 0; box-shadow: 0 2px 16px rgba(0,0,0,0.12); }
+.header-inner { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: flex-end; }
+.header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+.header .subtitle { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+.header .date { font-size: 12px; opacity: 0.7; }
+.nav { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; gap: 0; overflow-x: auto; margin-top: 14px; }
+.nav a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 13px; padding: 8px 16px; border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.2s; }
+.nav a:hover, .nav a.active { color: #fff; border-bottom-color: var(--accent); }
+.section { scroll-margin-top: 120px; margin-top: 36px; }
+.section-title { font-size: 20px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 3px solid var(--accent); }
+.section-title .icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--accent); color: #fff; border-radius: 8px; font-size: 15px; font-weight: 700; flex-shrink: 0; }
+.card { background: var(--card-bg); border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); padding: 28px 32px; border: 1px solid var(--border); }
+
+/* Info Grid */
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.info-item { background: var(--card-bg); border-radius: 10px; padding: 18px 22px; border: 1px solid var(--border); }
+.info-item .label { font-size: 12px; color: var(--text-light); margin-bottom: 4px; }
+.info-item .value { font-size: 15px; font-weight: 600; color: var(--primary); }
+
+/* Biz Grid */
+.biz-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.biz-card { background: var(--card-bg); border-radius: 12px; padding: 22px; border: 1px solid var(--border); text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+.biz-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.biz-card .biz-icon { font-size: 36px; margin-bottom: 10px; }
+.biz-card .biz-name { font-size: 15px; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
+.biz-card .biz-desc { font-size: 12px; color: var(--text-light); line-height: 1.6; }
+
+/* Badge Group */
+.badge-group { display: flex; flex-wrap: wrap; gap: 10px; }
+.badge-group .level-label { width: 100%; font-size: 13px; font-weight: 600; color: var(--text-light); margin-top: 8px; margin-bottom: 2px; border-left: 3px solid var(--accent); padding-left: 10px; }
+.badge-group .level-label:first-child { margin-top: 0; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+.badge.national { background: #fde8e8; color: #c0392b; }
+.badge.municipal { background: #e8f0fe; color: #1a5fb4; }
+.badge.intl { background: #e8fce8; color: #1e7e34; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--primary), var(--accent)); border-radius: 2px; }
+.timeline-item { position: relative; margin-bottom: 22px; }
+.timeline-item::before { content: ''; position: absolute; left: -28px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--accent); }
+.timeline-item .tl-year { font-size: 12px; font-weight: 700; color: var(--accent); }
+.timeline-item .tl-title { font-size: 15px; font-weight: 600; color: var(--primary); margin: 2px 0; }
+.timeline-item .tl-desc { font-size: 13px; color: var(--text-light); }
+.tl-status { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px; margin-top: 4px; }
+.tl-status.approved { background: #d4edda; color: #155724; }
+.tl-status.in-progress { background: #fff3cd; color: #856404; }
+
+/* Stats Bar */
+.stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.stat-item { background: var(--card-bg); border-radius: 12px; padding: 20px; text-align: center; border: 1px solid var(--border); }
+.stat-item .stat-num { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.stat-item .stat-label { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+
+/* Filter Bar */
+.filter-bar { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.filter-btn { padding: 8px 18px; border-radius: 20px; border: 1px solid var(--border); background: #fff; font-size: 13px; cursor: pointer; transition: all 0.2s; color: var(--text); }
+.filter-btn:hover { border-color: var(--primary-light); }
+.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Data Table */
+.table-wrapper { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.data-table { width: 100%; min-width: 1800px; border-collapse: collapse; font-size: 13px; }
+.data-table thead th { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; padding: 14px 12px; text-align: left; font-weight: 600; font-size: 12px; white-space: nowrap; position: sticky; top: 0; }
+.data-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+.data-table tbody tr:hover { background: #f8fafd; }
+.data-table td { padding: 12px; vertical-align: top; }
+.data-table td:first-child { text-align: center; font-weight: 700; color: var(--accent); width: 40px; }
+
+/* Level Tags */
+.level-tag { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.level-tag.national { background: #fde8e8; color: #c0392b; }
+.level-tag.province { background: #e8f0fe; color: #1a5fb4; }
+.level-tag.city { background: #d4edda; color: #155724; }
+.level-tag.district { background: #f0e6f6; color: #6f42c1; }
+
+/* Amount */
+.amount { font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+/* Tech Tags */
+.tech-tag { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 11px; margin: 1px 2px; white-space: nowrap; }
+.tech-tag.hw { background: #d4edda; color: #155724; }
+.tech-tag.sw { background: #e8d5f5; color: #5a2d82; }
+.tech-tag.ai { background: #fde8e8; color: #c0392b; }
+.tech-tag.default { background: #e8f0fe; color: #1a5fb4; }
+
+/* Ext Icon */
+.ext-icon { font-size: 11px; color: var(--info); margin-left: 2px; }
+
+/* Roadmap */
+.roadmap { margin-top: 24px; }
+.roadmap-quarter { display: flex; gap: 16px; margin-bottom: 16px; align-items: flex-start; }
+.roadmap-label { min-width: 120px; background: var(--primary); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; text-align: center; flex-shrink: 0; }
+.roadmap-items { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+.roadmap-item { padding: 8px 14px; border-radius: 8px; font-size: 12px; border-left: 4px solid; background: #fff; }
+.roadmap-item.national { border-color: #c0392b; background: #fef5f5; }
+.roadmap-item.province { border-color: #1a5fb4; background: #f0f5ff; }
+.roadmap-item.city { border-color: #155724; background: #f0fdf0; }
+.roadmap-item.district { border-color: #6f42c1; background: #f8f0ff; }
+
+/* Unit Summary */
+.unit-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.unit-card { background: var(--card-bg); border-radius: 12px; padding: 20px; border: 1px solid var(--border); }
+.unit-card .unit-name { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
+.unit-card .unit-count { font-size: 28px; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.unit-card .unit-projects { font-size: 12px; color: var(--text-light); margin-top: 6px; line-height: 1.6; }
+
+/* Policy Card */
+.policy-card { background: var(--card-bg); border-radius: 10px; padding: 18px 22px; border: 1px solid var(--border); margin-bottom: 10px; display: flex; align-items: flex-start; gap: 12px; }
+.policy-card .policy-num { flex-shrink: 0; width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+.policy-card .policy-body { flex: 1; }
+.policy-card .policy-title { font-size: 14px; font-weight: 600; color: var(--primary); }
+.policy-card .policy-meta { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+.policy-card a { color: var(--info); text-decoration: none; }
+.policy-card a:hover { text-decoration: underline; }
+
+/* Lifecycle Bar */
+.lifecycle-bar { margin-top: 20px; padding: 20px; background: #fff; border-radius: 10px; border: 1px solid #f5deb3; }
+.lifecycle-bar h4 { font-size: 15px; color: var(--primary); margin-bottom: 16px; }
+.lifecycle-steps { display: flex; gap: 0; }
+.lifecycle-step { flex: 1; text-align: center; }
+.lifecycle-step .bar { height: 8px; border-radius: 4px; margin-bottom: 8px; }
+.lifecycle-step:nth-child(1) .bar { background: var(--info); }
+.lifecycle-step:nth-child(2) .bar { background: var(--success); }
+.lifecycle-step:nth-child(3) .bar { background: var(--warning); }
+.lifecycle-step:nth-child(4) .bar { background: var(--accent); }
+.lifecycle-step .step-label { font-size: 13px; font-weight: 600; color: var(--text); }
+.lifecycle-step .step-pct { font-size: 11px; color: var(--text-light); }
+
+/* Contact Bar */
+.contact-bar { display: flex; align-items: center; gap: 16px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; padding: 18px 28px; border-radius: 12px; margin-top: 20px; flex-wrap: wrap; }
+.contact-bar-title { font-size: 15px; font-weight: 700; margin-right: 8px; }
+.contact-bar-name { font-size: 16px; font-weight: 700; }
+.contact-bar-info { font-size: 13px; opacity: 0.9; }
+.contact-bar-info a { color: #fff; text-decoration: underline; }
+.contact-bar-info .cb-label { opacity: 0.7; margin-right: 4px; }
+.contact-bar-sep { width: 1px; height: 24px; background: rgba(255,255,255,0.3); }
+
+/* Collapsible Sections */
+.collapsible-trigger {
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; padding: 18px 24px; background: var(--card-bg);
+    border-radius: 12px; border: 1px solid var(--border);
+    margin-top: 12px; transition: all 0.2s; user-select: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.collapsible-trigger:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.collapsible-trigger .ct-left { display: flex; align-items: center; gap: 12px; }
+.collapsible-trigger .ct-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; background: var(--accent); color: #fff;
+    border-radius: 7px; font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.collapsible-trigger .ct-title { font-size: 16px; font-weight: 600; color: var(--primary); }
+.collapsible-trigger .ct-badge {
+    font-size: 11px; color: var(--text-light); background: var(--bg);
+    padding: 3px 10px; border-radius: 10px; margin-left: 8px;
+}
+.collapsible-trigger .ct-arrow {
+    font-size: 18px; color: var(--text-light); transition: transform 0.3s;
+    flex-shrink: 0; margin-left: 12px;
+}
+.collapsible-trigger.open .ct-arrow { transform: rotate(180deg); }
+.collapsible-body {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 24px; margin-top: -1px;
+    border-radius: 0 0 12px 12px;
+}
+.collapsible-body.open {
+    max-height: 3000px; padding: 24px;
+    background: var(--card-bg); border: 1px solid var(--border); border-top: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* Print */
+@media print {
+    .header, .nav, .filter-bar { position: static; }
+    .section { page-break-inside: avoid; }
+    body { background: #fff; }
+    .collapsible-body { max-height: none !important; padding: 24px !important; overflow: visible; }
+    .collapsible-trigger .ct-arrow { display: none; }
+}
+@media (max-width: 768px) {
+    .container { padding: 16px; }
+    .header-inner { flex-direction: column; gap: 8px; align-items: flex-start; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .info-grid { grid-template-columns: 1fr; }
+    .biz-grid { grid-template-columns: repeat(2, 1fr); }
+    .unit-summary { grid-template-columns: 1fr; }
+    .nav { gap: 0; }
+    .contact-bar { flex-direction: column; align-items: flex-start; }
+    .contact-bar-sep { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<div class="header">
+    <div class="header-inner">
+        <div>
+            <h1>元气森林（北京）食品科技集团有限公司</h1>
+            <div class="subtitle">2026年度 奖补项目申报清单</div>
+        </div>
+        <div class="date">生成日期：2026年6月12日</div>
+    </div>
+    <div class="nav" id="mainNav">
+        <a href="#projects" class="active">可申报项目</a>
+        <a href="#policy">政策依据</a>
+        <a href="#notice">重要提示</a>
+        <a href="#company-info">企业背景信息</a>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- ================================================================== -->
+<!--  首屏核心内容：可申报项目清单                                         -->
+<!-- ================================================================== -->
+
+<div class="section" id="projects">
+    <div class="section-title"><span class="icon">1</span>可申报项目清单</div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-num">15</div>
+            <div class="stat-label">可申报项目总数</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">3</div>
+            <div class="stat-label">国家级项目</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">9</div>
+            <div class="stat-label">市级项目</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">3</div>
+            <div class="stat-label">区级项目</div>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterTable('all')">全部 (15)</button>
+        <button class="filter-btn" onclick="filterTable('national')">国家级 (3)</button>
+        <button class="filter-btn" onclick="filterTable('province')">市级 (9)</button>
+        <button class="filter-btn" onclick="filterTable('district')">区级 (3)</button>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-wrapper">
+        <table class="data-table" id="projectTable">
+            <thead>
+                <tr>
+                    <th>序号</th>
+                    <th>项目名称</th>
+                    <th>项目类别</th>
+                    <th>归口部门</th>
+                    <th>申报层级</th>
+                    <th>申报周期</th>
+                    <th>预计奖补金额</th>
+                    <th>关键技术方向</th>
+                    <th>申报核心条件</th>
+                    <th>所需材料</th>
+                    <th>政策依据</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-level="national">
+                    <td>1</td>
+                    <td>国家绿色工厂认定</td>
+                    <td>绿色制造</td>
+                    <td>工信部</td>
+                    <td><span class="level-tag national">国家级</span></td>
+                    <td>每年Q1-Q2（1-4月）</td>
+                    <td><span class="amount">100-300万</span></td>
+                    <td>
+                        <span class="tech-tag hw">清洁生产</span>
+                        <span class="tech-tag sw">能源管理</span>
+                    </td>
+                    <td>年综合能耗达标；完成清洁生产审核；建立环境管理体系（ISO14001）；单位产品能耗低于行业平均值</td>
+                    <td>绿色工厂自评报告；第三方评价报告；能源审计报告；环境管理体系认证；清洁生产审核报告</td>
+                    <td>GB/T 36132-2025《绿色工厂评价通则》；<a href="https://www.miit.gov.cn" target="_blank" rel="noopener">工信部年度申报通知 ↗</a></td>
+                </tr>
+                <tr data-level="national">
+                    <td>2</td>
+                    <td>智能工厂梯度培育（基础/先进级）</td>
+                    <td>智能制造</td>
+                    <td>工信部</td>
+                    <td><span class="level-tag national">国家级</span></td>
+                    <td>每年Q2（5-6月）</td>
+                    <td><span class="amount">200-500万</span></td>
+                    <td>
+                        <span class="tech-tag hw">自动化产线</span>
+                        <span class="tech-tag sw">MES/ERP</span>
+                        <span class="tech-tag ai">AI质检</span>
+                    </td>
+                    <td>建成数字化车间或智能产线；部署MES/SCADA等系统；具备数据采集与分析能力；通过基础级评估</td>
+                    <td>智能工厂申报书；智能制造能力成熟度评估报告；数字化转型方案；设备联网数据证明；项目投入明细</td>
+                    <td>工信厅联通装函〔2025〕251号；<a href="https://www.miit.gov.cn" target="_blank" rel="noopener">工信部智能工厂培育通知 ↗</a></td>
+                </tr>
+                <tr data-level="national">
+                    <td>3</td>
+                    <td>国家知识产权优势/示范企业创建</td>
+                    <td>知识产权</td>
+                    <td>国家知识产权局</td>
+                    <td><span class="level-tag national">国家级</span></td>
+                    <td>全年（按批次）</td>
+                    <td><span class="amount">50-100万</span></td>
+                    <td>
+                        <span class="tech-tag sw">商标战略</span>
+                        <span class="tech-tag sw">专利布局</span>
+                    </td>
+                    <td>拥有有效发明专利或大量实用新型/外观专利；建立知识产权管理体系（GB/T29490）；知识产权工作投入专项经费</td>
+                    <td>知识产权优势/示范企业申报书；知识产权清单及管理文件；知识产权战略规划；近三年知识产权运用案例</td>
+                    <td><a href="https://zscqj.beijing.gov.cn/zscqj/zwgk/zcwj92/743777749/" target="_blank" rel="noopener">2025-2027年知识产权强国建设示范创建工作通知 ↗</a></td>
+                </tr>
+                <tr data-level="province">
+                    <td>4</td>
+                    <td>北京市高精尖产业发展资金（数字化转型方向）</td>
+                    <td>数字化转型</td>
+                    <td>北京市经信局</td>
+                    <td><span class="level-tag province">市级</span></td>
+                    <td>每年Q1-Q2（1-5月）</td>
+                    <td><span class="amount">最高2000万</span></td>
+                    <td>
+                        <span class="tech-tag sw">数字化系统</span>
+                        <span class="tech-tag ai">数据中台</span>
+                        <span class="tech-tag hw">IoT设备</span>
+                    </td>
+                    <td>在北京注册、纳税；项目总投资≥500万元；数字化改造需覆盖核心业务流程；属规模以上工业企业</td>
+                    <td>项目申报书；项目可行性研究报告；投资明细及合同；企业财报及纳税证明；数字化建设方案</td>
+                    <td><a href="https://jxj.beijing.gov.cn" target="_blank" rel="noopener">北京市高精尖产业发展资金年度申报通知 ↗</a></td>
+                </tr>
+                <tr data-level="province">
+                    <td>5</td>
+                    <td>北京市高精尖产业发展资金（绿色化改造方向）</td>
+                    <td>绿色制造</td>
+                    <td>北京市经信局</td>
+                    <td><span class="level-tag province">市级</span></td>
+                    <td>每年Q1-Q2（1-5月）</td>
+                    <td><span class="amount">最高3000万</span></td>
+                    <td>
+                        <span class="tech-tag hw">节能设备</span>
+                        <span class="tech-tag sw">能耗监测</span>
+                    </td>
+                    <td>在北京有生产基地或总部设施；项目总投资≥300万元；绿色化改造后能耗/排放降低≥15%</td>
+                    <td>绿色化改造项目申报书；改造前后能耗对比数据；项目投资合同；环评报告；节能方案</td>
+                    <td><a href="https://jxj.beijing.gov.cn" target="_blank" rel="noopener">北京市高精尖产业发展资金年度申报通知 ↗</a></td>
+                </tr>
+                <tr data-level="province">
+                    <td>6</td>
+                    <td>北京市企业技术中心认定</td>
+                    <td>科技创新</td>
+                    <td>北京市经信局</td>
+                    <td><span class="level-tag province">市级</span></td>
+                    <td>每年Q2（4-6月）</td>
+                    <td><span class="amount">50万</span>（朝阳区配套奖励）</td>
+                    <td>
+                        <span class="tech-tag sw">研发平台</span>
+                        <span class="tech-tag ai">产品研发</span>
+                    </td>
+                    <td>在京注册≥2年；技术中心独立运行≥2年；年营收达行业门槛；研发人员占比≥10%；拥有核心知识产权</td>
+                    <td>企业技术中心申报书；技术中心组织架构；研发投入审计报告；核心知识产权清单；技术带头人简历</td>
+                    <td><a href="https://banshi.beijing.gov.cn/pubtask/task/1/110000000000/24d44904-9565-11e9-8300-507b9d3e4710.html" target="_blank" rel="noopener">北京市企业技术中心认定申报指南 ↗</a></td>
+                </tr>
+                <tr data-level="province">
+                    <td>7</td>
+                    <td>北京市制造业数字化转型达标奖励</td>
+                    <td>数字化转型</td>
+                    <td>北京市经信局</td>
+                    <td><span class="level-tag province">市级</span></td>
+                    <td>2026年底前（达标即奖）</td>
+                    <td><span class="amount">10-200万</span></td>
+                    <td>
+                        <span class="tech-tag sw">SaaS平台</span>
+                        <span class="tech-tag ai">数据分析</span>
+                    </td>
+                    <td>规模以上制造业企业；通过数字化转型达标评估；合同金额≥10万元（可获50%补贴）；平台化转型另享10万奖励</td>
+                    <td>数字化转型达标自评报告；服务合同及付款凭证；数字化系统部署证明；第三方评估报告</td>
+                    <td><a href="https://www.beijing.gov.cn/ywdt/gzdt/202603/t20260322_4563193.html" target="_blank" rel="noopener">北京市制造业数字化转型政策 ↗</a></td>
+                </tr>
+                <tr data-level="province">
+                    <td>8</td>
+                    <td>北京市总部企业高质量发展支持</td>
+                    <td>总部经济</td>
+                    <td>北京市商务局</td>
+                    <td><span class="level-tag province">市级</span></td>
+                    <td>全年（核准制）</td>
+                    <td><span class="amount">综合服务</span>（人才、通关、数据便利）</td>
+                    <td>
+                        <span class="tech-tag default">总部运营</span>
+                    </td>
+                    <td>符合六类总部企业之一；在京注册、纳税；具有跨区域经营管理能力</td>
+                    <td>总部企业认定申请；企业组织架构说明；跨区域经营数据；纳税证明</td>
+                    <td><a href="https://sw.beijing.gov.cn/zwxx/2024zcwj/202506/t20250618_4116556.html" target="_blank" rel="noopener">京政发〔2025〕8号《北京市推动总部企业高质量发展的若干措施》 ↗</a></td>
+                </tr>
+                <tr data-level="province">
+                    <td>9</td>
+                    <td>北京市知识产权试点优势单位</td>
+                    <td>知识产权</td>
+                    <td>北京市知识产权局</td>
+                    <td><span class="level-tag province">市级</span></td>
+                    <td>每年Q2-Q3</td>
+                    <td><span class="amount">20-50万</span></td>
+                    <td>
+                        <span class="tech-tag sw">商标管理</span>
+                        <span class="tech-tag sw">专利运营</span>
+                    </td>
+                    <td>在北京注册、具有独立法人资格；拥有有效知识产权≥10件；设有知识产权管理岗位；近三年无知识产权侵权记录</td>
+                    <td>知识产权试点单位申请表；知识产权清单及证书；知识产权管理制度；近三年知识产权运用和保护案例</td>
+                    <td><a href="https://banshi.beijing.gov.cn/pubtask/task/1/110000000000/7f863a73-15ce-405a-b13b-8076a669ae3a_app.html" target="_blank" rel="noopener">北京市知识产权试点优势单位申报指南 ↗</a></td>
+                </tr>
+                <tr data-level="province">
+                    <td>10</td>
+                    <td>北京市科技计划项目（合成生物制造/食品科技方向）</td>
+                    <td>科技创新</td>
+                    <td>北京市科委</td>
+                    <td><span class="level-tag province">市级</span></td>
+                    <td>每年Q1-Q2（按年度课题征集）</td>
+                    <td><span class="amount">最高500万/课题</span></td>
+                    <td>
+                        <span class="tech-tag ai">合成生物</span>
+                        <span class="tech-tag sw">食品研发</span>
+                    </td>
+                    <td>在京注册、具有研发能力；研究方向契合北京市重点科技领域；拥有相关研发设施和团队；可联合高校/科研院所申报</td>
+                    <td>课题申报书；研究方案及技术路线；经费预算；研发团队资质；前期研究基础说明</td>
+                    <td><a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202606/t20260602_4682313.html" target="_blank" rel="noopener">北京市2026年度合成生物制造领域储备课题征集通知 ↗</a></td>
+                </tr>
+                <tr data-level="province">
+                    <td>11</td>
+                    <td>北京市稳岗返还补贴</td>
+                    <td>人才就业</td>
+                    <td>北京市人社局</td>
+                    <td><span class="level-tag province">市级</span></td>
+                    <td>每年Q2-Q3（年度申报）</td>
+                    <td><span class="amount">按缴费额30%返还</span></td>
+                    <td>
+                        <span class="tech-tag default">人力资源管理</span>
+                    </td>
+                    <td>足额缴纳失业保险费≥12个月；上年度未裁员或裁员率低于城镇登记失业率</td>
+                    <td>稳岗返还申请表；上年度失业保险缴费证明；员工花名册及增减变动表；裁员率说明</td>
+                    <td>北京市人社局年度稳岗返还通知（每年度发布）</td>
+                </tr>
+                <tr data-level="province">
+                    <td>12</td>
+                    <td>国家工业旅游示范基地</td>
+                    <td>品牌建设</td>
+                    <td>文旅部 / 工信部</td>
+                    <td><span class="level-tag province">市级</span></td>
+                    <td>每年Q2-Q3（联合推荐）</td>
+                    <td><span class="amount">品牌提升</span>（地方配套10-50万）</td>
+                    <td>
+                        <span class="tech-tag hw">工厂参观</span>
+                        <span class="tech-tag sw">体验设计</span>
+                    </td>
+                    <td>拥有开放参观条件的生产基地；具备工业文化展示内容；年接待游客量达到一定规模；配套设施完善</td>
+                    <td>工业旅游示范基地申报书；旅游接待数据；参观路线及设施说明；安全管理制度；游客满意度调查</td>
+                    <td>文旅部 / 工信部联合发文（2026年度）</td>
+                </tr>
+                <tr data-level="district">
+                    <td>13</td>
+                    <td>朝阳区产业发展专项资金</td>
+                    <td>产业升级</td>
+                    <td>朝阳区发改委 / 商务局</td>
+                    <td><span class="level-tag district">区级</span></td>
+                    <td>每年Q2（项目征集期）</td>
+                    <td><span class="amount">50-500万</span></td>
+                    <td>
+                        <span class="tech-tag sw">数字化升级</span>
+                        <span class="tech-tag hw">设备更新</span>
+                    </td>
+                    <td>在朝阳区注册、纳税；符合朝阳区产业发展方向；项目总投资≥200万元；企业经营状态良好</td>
+                    <td>产业发展资金申请表；项目可行性报告；投资合同及发票；企业财报及纳税证明；项目绩效目标</td>
+                    <td>朝阳区产业发展专项资金年度申报通知（总池16亿+）</td>
+                </tr>
+                <tr data-level="district">
+                    <td>14</td>
+                    <td>朝阳区节能减碳专项资金</td>
+                    <td>节能减排</td>
+                    <td>朝阳区发改委</td>
+                    <td><span class="level-tag district">区级</span></td>
+                    <td>每年Q2-Q3</td>
+                    <td><span class="amount">固定资产投资30%，上限500万/年</span></td>
+                    <td>
+                        <span class="tech-tag hw">节能设备</span>
+                        <span class="tech-tag sw">碳排放监测</span>
+                    </td>
+                    <td>项目在朝阳区实施；固定资产投资≥50万元；节能量或碳减排量可量化核算</td>
+                    <td>节能减碳项目申报表；节能量/碳减排核算报告；项目投资明细及合同；第三方核查报告</td>
+                    <td>朝阳区节能减碳专项资金管理办法</td>
+                </tr>
+                <tr data-level="district">
+                    <td>15</td>
+                    <td>朝阳区总部企业升级奖励</td>
+                    <td>总部经济</td>
+                    <td>朝阳区商务局</td>
+                    <td><span class="level-tag district">区级</span></td>
+                    <td>每年Q3</td>
+                    <td><span class="amount">最高500万</span></td>
+                    <td>
+                        <span class="tech-tag default">总部运营</span>
+                    </td>
+                    <td>在朝阳区注册并认定为总部企业；年度营收或税收达到增长目标；对区域经济贡献显著</td>
+                    <td>总部企业升级奖励申请；年度经营数据；税收贡献证明；区域带动效应说明</td>
+                    <td>朝阳区促进总部经济发展若干措施</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Roadmap -->
+    <h3 style="font-size: 18px; font-weight: 700; color: var(--primary); margin-top: 30px; margin-bottom: 16px;">&#x1F4C5; 申报规划路线图</h3>
+    <div class="roadmap">
+        <div class="roadmap-quarter">
+            <div class="roadmap-label">Q1<br><span style="font-size:12px;font-weight:400;">1-3月</span></div>
+            <div class="roadmap-items">
+                <div class="roadmap-item national">国家绿色工厂（申报）</div>
+                <div class="roadmap-item province">高精尖产业资金（数字化转型/绿色化改造）</div>
+                <div class="roadmap-item province">北京市科技计划课题（征集）</div>
+            </div>
+        </div>
+        <div class="roadmap-quarter">
+            <div class="roadmap-label">Q2<br><span style="font-size:12px;font-weight:400;">4-6月</span></div>
+            <div class="roadmap-items">
+                <div class="roadmap-item national">智能工厂梯度培育</div>
+                <div class="roadmap-item province">北京市企业技术中心</div>
+                <div class="roadmap-item province">知识产权试点优势单位</div>
+                <div class="roadmap-item province">数字化转型达标奖励</div>
+                <div class="roadmap-item district">朝阳区产业发展专项资金</div>
+                <div class="roadmap-item district">朝阳区节能减碳专项</div>
+            </div>
+        </div>
+        <div class="roadmap-quarter">
+            <div class="roadmap-label">Q3<br><span style="font-size:12px;font-weight:400;">7-9月</span></div>
+            <div class="roadmap-items">
+                <div class="roadmap-item province">总部企业高质量发展</div>
+                <div class="roadmap-item province">稳岗返还补贴</div>
+                <div class="roadmap-item province">工业旅游示范基地</div>
+                <div class="roadmap-item district">朝阳区总部企业升级奖励</div>
+            </div>
+        </div>
+        <div class="roadmap-quarter">
+            <div class="roadmap-label">全年<br><span style="font-size:12px;font-weight:400;">持续</span></div>
+            <div class="roadmap-items">
+                <div class="roadmap-item national">知识产权优势/示范企业</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unit Summary -->
+    <h3 style="font-size: 18px; font-weight: 700; color: var(--primary); margin-top: 30px; margin-bottom: 16px;">&#x1F3E2; 归口部门项目分布</h3>
+    <div class="unit-summary">
+        <div class="unit-card">
+            <div class="unit-name">工信部 / 北京市经信局</div>
+            <div class="unit-count">6</div>
+            <div class="unit-projects">绿色工厂、智能工厂、高精尖资金(数字化)、高精尖资金(绿色化)、企业技术中心、数字化转型达标</div>
+        </div>
+        <div class="unit-card">
+            <div class="unit-name">朝阳区政府</div>
+            <div class="unit-count">3</div>
+            <div class="unit-projects">产业发展资金、节能减碳专项、总部企业升级奖励</div>
+        </div>
+        <div class="unit-card">
+            <div class="unit-name">国家知识产权局 / 北京市知识产权局</div>
+            <div class="unit-count">2</div>
+            <div class="unit-projects">知识产权优势/示范企业、知识产权试点优势单位</div>
+        </div>
+        <div class="unit-card">
+            <div class="unit-name">北京市商务局</div>
+            <div class="unit-count">1</div>
+            <div class="unit-projects">总部企业高质量发展</div>
+        </div>
+        <div class="unit-card">
+            <div class="unit-name">北京市科委</div>
+            <div class="unit-count">1</div>
+            <div class="unit-projects">科技计划项目（合成生物/食品科技）</div>
+        </div>
+        <div class="unit-card">
+            <div class="unit-name">北京市人社局 / 文旅部</div>
+            <div class="unit-count">2</div>
+            <div class="unit-projects">稳岗返还补贴、工业旅游示范基地</div>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!--  政策依据汇总                                                       -->
+<!-- ================================================================== -->
+
+<div class="section" id="policy">
+    <div class="section-title"><span class="icon">2</span>政策依据汇总</div>
+
+    <div class="policy-card"><div class="policy-num">1</div><div class="policy-body"><div class="policy-title">GB/T 36132-2025《绿色工厂评价通则》</div><div class="policy-meta">发布机构：国家标准化管理委员会 | 国家绿色工厂评价标准依据</div></div></div>
+    <div class="policy-card"><div class="policy-num">2</div><div class="policy-body"><div class="policy-title">工信厅联通装函〔2025〕251号《智能工厂梯度培育行动实施方案》</div><div class="policy-meta">发布机构：工业和信息化部 | <a href="https://www.miit.gov.cn" target="_blank" rel="noopener">工信部官网 ↗</a></div></div></div>
+    <div class="policy-card"><div class="policy-num">3</div><div class="policy-body"><div class="policy-title">《面向企业组织开展2025-2027年知识产权强国建设示范创建有关工作的通知》</div><div class="policy-meta">发布机构：北京市知识产权局 | <a href="https://zscqj.beijing.gov.cn/zscqj/zwgk/zcwj92/743777749/" target="_blank" rel="noopener">查看全文 ↗</a></div></div></div>
+    <div class="policy-card"><div class="policy-num">4</div><div class="policy-body"><div class="policy-title">北京市高精尖产业发展资金年度申报通知（2026年第一批）</div><div class="policy-meta">发布机构：北京市经济和信息化局 | <a href="https://jxj.beijing.gov.cn" target="_blank" rel="noopener">经信局官网 ↗</a></div></div></div>
+    <div class="policy-card"><div class="policy-num">5</div><div class="policy-body"><div class="policy-title">北京市企业技术中心认定申报指南</div><div class="policy-meta">发布机构：北京市经济和信息化局 | <a href="https://banshi.beijing.gov.cn/pubtask/task/1/110000000000/24d44904-9565-11e9-8300-507b9d3e4710.html" target="_blank" rel="noopener">查看指南 ↗</a></div></div></div>
+    <div class="policy-card"><div class="policy-num">6</div><div class="policy-body"><div class="policy-title">北京市制造业数字化转型达标奖励政策</div><div class="policy-meta">发布机构：北京市人民政府 | <a href="https://www.beijing.gov.cn/ywdt/gzdt/202603/t20260322_4563193.html" target="_blank" rel="noopener">查看全文 ↗</a></div></div></div>
+    <div class="policy-card"><div class="policy-num">7</div><div class="policy-body"><div class="policy-title">京政发〔2025〕8号《北京市推动总部企业高质量发展的若干措施》</div><div class="policy-meta">发布机构：北京市人民政府 | <a href="https://sw.beijing.gov.cn/zwxx/2024zcwj/202506/t20250618_4116556.html" target="_blank" rel="noopener">查看全文 ↗</a></div></div></div>
+    <div class="policy-card"><div class="policy-num">8</div><div class="policy-body"><div class="policy-title">北京市知识产权试点优势单位申报指南</div><div class="policy-meta">发布机构：北京市知识产权局 | <a href="https://banshi.beijing.gov.cn/pubtask/task/1/110000000000/7f863a73-15ce-405a-b13b-8076a669ae3a_app.html" target="_blank" rel="noopener">查看指南 ↗</a></div></div></div>
+    <div class="policy-card"><div class="policy-num">9</div><div class="policy-body"><div class="policy-title">北京市2026年度合成生物制造领域储备课题征集通知</div><div class="policy-meta">发布机构：北京市科学技术委员会 | <a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202606/t20260602_4682313.html" target="_blank" rel="noopener">查看全文 ↗</a></div></div></div>
+    <div class="policy-card"><div class="policy-num">10</div><div class="policy-body"><div class="policy-title">北京市失业保险稳岗返还政策</div><div class="policy-meta">发布机构：北京市人力资源和社会保障局 | 每年度单独发文</div></div></div>
+    <div class="policy-card"><div class="policy-num">11</div><div class="policy-body"><div class="policy-title">国家工业旅游示范基地评选通知（2026年度）</div><div class="policy-meta">发布机构：文化和旅游部 / 工业和信息化部 | 年度联合发文</div></div></div>
+    <div class="policy-card"><div class="policy-num">12</div><div class="policy-body"><div class="policy-title">朝阳区产业发展专项资金申报通知</div><div class="policy-meta">发布机构：北京市朝阳区发展和改革委员会 | 总池16亿+</div></div></div>
+    <div class="policy-card"><div class="policy-num">13</div><div class="policy-body"><div class="policy-title">朝阳区节能减碳专项资金管理办法</div><div class="policy-meta">发布机构：北京市朝阳区发展和改革委员会</div></div></div>
+    <div class="policy-card"><div class="policy-num">14</div><div class="policy-body"><div class="policy-title">朝阳区促进总部经济发展若干措施</div><div class="policy-meta">发布机构：北京市朝阳区商务局</div></div></div>
+</div>
+
+<!-- ================================================================== -->
+<!--  重要提示 + 联系人                                                   -->
+<!-- ================================================================== -->
+
+<div class="section" id="notice">
+    <!-- 重要提示 + 生命周期 -->
+    <div class="card" style="background: #fffbeb; border-color: #f5deb3;">
+        <h3 style="color: #b8860b;">&#9888;&#65039; 重要提示</h3>
+        <p style="font-size: 13px; color: #8b7355; margin-top: 8px;">
+            本清单所列信息基于公开资料整理，仅供参考。具体申报条件、奖补金额和时间节点以各级主管部门发布的最新官方文件为准。建议企业密切关注工信部、北京市经信局、北京市商务局及朝阳区相关部门的年度申报通知，提前做好材料准备。预计奖补金额可能因政策调整而变化，部分项目奖补金额需根据实际投资额计算。
+        </p>
+        <div class="lifecycle-bar">
+            <h4>&#128203; 项目申报全生命周期</h4>
+            <div class="lifecycle-steps">
+                <div class="lifecycle-step">
+                    <div class="bar"></div>
+                    <div class="step-label">项目申报</div>
+                    <div class="step-pct">20%</div>
+                </div>
+                <div class="lifecycle-step">
+                    <div class="bar"></div>
+                    <div class="step-label">评审批复</div>
+                    <div class="step-pct">20%</div>
+                </div>
+                <div class="lifecycle-step">
+                    <div class="bar"></div>
+                    <div class="step-label">资金下达</div>
+                    <div class="step-pct">20%</div>
+                </div>
+                <div class="lifecycle-step" style="flex: 2;">
+                    <div class="bar"></div>
+                    <div class="step-label">结项验收</div>
+                    <div class="step-pct">40%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 联系人信息条 -->
+    <div class="contact-bar">
+        <div class="contact-bar-title">&#128222; 项目咨询联系人</div>
+        <div class="contact-bar-name">赵璐红</div>
+        <div class="contact-bar-info">
+            <span class="cb-label">舍得酒业</span> &middot; 公共事务部总经理
+        </div>
+        <div class="contact-bar-sep"></div>
+        <div class="contact-bar-info">
+            <span class="cb-label">电话</span> <a href="tel:18884606786">18884606786</a>
+        </div>
+        <div class="contact-bar-sep"></div>
+        <div class="contact-bar-info">
+            <span class="cb-label">地址</span> 四川省成都市武侯区复地复城国际T1
+        </div>
+    </div>
+</div>
+
+<!-- ================================================================== -->
+<!--  企业背景信息（可折叠，默认收起）                                     -->
+<!-- ================================================================== -->
+
+<div class="section" id="company-info" style="margin-top: 48px;">
+    <div class="section-title"><span class="icon">&#x25B6;</span>企业背景信息</div>
+    <p style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">点击各项标题可展开查看详细的企业概述、主营业务、资质荣誉及近三年项目申请记录。</p>
+</div>
+
+<!-- A. 企业概述 -->
+<div class="collapsible-trigger" onclick="toggleCollapsible(this)">
+    <div class="ct-left">
+        <span class="ct-icon">A</span>
+        <span class="ct-title">企业概述</span>
+        <span class="ct-badge">成立2016 | 注册资本50亿 | 营收约151亿</span>
+    </div>
+    <span class="ct-arrow">&#x25BC;</span>
+</div>
+<div class="collapsible-body">
+    <div class="info-grid">
+        <div class="info-item"><div class="label">企业全称</div><div class="value">元气森林（北京）食品科技集团有限公司</div></div>
+        <div class="info-item"><div class="label">成立日期</div><div class="value">2016年4月8日</div></div>
+        <div class="info-item"><div class="label">注册资本</div><div class="value">50亿元人民币</div></div>
+        <div class="info-item"><div class="label">法定代表人</div><div class="value">王璞</div></div>
+        <div class="info-item"><div class="label">企业类型</div><div class="value">有限责任公司（台港澳法人独资）</div></div>
+        <div class="info-item"><div class="label">注册地址</div><div class="value">北京市朝阳区东三环北路6号楼五层501室</div></div>
+        <div class="info-item"><div class="label">创始人</div><div class="value">唐彬森</div></div>
+        <div class="info-item"><div class="label">最近年度营收</div><div class="value">约151亿元（2025年）</div></div>
+        <div class="info-item"><div class="label">员工规模</div><div class="value">5,000 — 10,000人</div></div>
+        <div class="info-item"><div class="label">统一社会信用代码</div><div class="value">91110108MA004LW69T</div></div>
+        <div class="info-item"><div class="label">上市状态</div><div class="value">未上市（战略投资阶段）</div></div>
+        <div class="info-item"><div class="label">行业分类</div><div class="value">食品 / 饮料制造与销售</div></div>
+    </div>
+</div>
+
+<!-- B. 主营业务 -->
+<div class="collapsible-trigger" onclick="toggleCollapsible(this)">
+    <div class="ct-left">
+        <span class="ct-icon">B</span>
+        <span class="ct-title">主营业务</span>
+        <span class="ct-badge">8大品牌线 | 7座自建工厂 | 出口40+国家</span>
+    </div>
+    <span class="ct-arrow">&#x25BC;</span>
+</div>
+<div class="collapsible-body">
+    <p style="font-size: 14px; color: var(--text-light); margin-bottom: 18px;">元气森林是一家致力于创造健康好产品的中国食品饮料企业，旗下拥有8大品牌产品线，覆盖气泡水、电解质水、茶饮、乳品等多个品类。公司在全国布局7座自建工厂（安徽滁州、天津西青、广东肇庆、四川都江堰、湖北咸宁、江苏太仓、河南许昌），累计投资超80亿元，产品出口40余个国家，全国零售触点超128万个。</p>
+    <div class="biz-grid">
+        <div class="biz-card"><div class="biz-icon">&#x1F964;</div><div class="biz-name">元气森林气泡水</div><div class="biz-desc">0糖0脂0卡气泡水，开创无糖气泡水品类，年营收约16亿元</div></div>
+        <div class="biz-card"><div class="biz-icon">&#x26A1;</div><div class="biz-name">外星人电解质水</div><div class="biz-desc">电解质水及功能饮品，第一大收入来源，年营收约40亿元</div></div>
+        <div class="biz-card"><div class="biz-icon">&#x1F375;</div><div class="biz-name">冰茶 / 燃茶 / 纤茶</div><div class="biz-desc">即饮茶系列，覆盖无糖茶、冰茶等品类，年营收约16亿元</div></div>
+        <div class="biz-card"><div class="biz-icon">&#x1F95B;</div><div class="biz-name">北海牧场</div><div class="biz-desc">低温乳品品牌，涵盖酸奶、乳饮料，曾获国际美味大奖</div></div>
+        <div class="biz-card"><div class="biz-icon">&#x1F4A7;</div><div class="biz-name">好自在</div><div class="biz-desc">中式养生水系列，2025年增长36%，高增长潜力品类</div></div>
+        <div class="biz-card"><div class="biz-icon">&#x1F9CB;</div><div class="biz-name">乳茶</div><div class="biz-desc">无糖/低糖奶茶系列，健康茶饮新品类探索</div></div>
+        <div class="biz-card"><div class="biz-icon">&#x1F3C5;</div><div class="biz-name">智能制造基地</div><div class="biz-desc">全国7座自建工厂，年产能超50亿瓶，累计投资超80亿元</div></div>
+        <div class="biz-card"><div class="biz-icon">&#x1F310;</div><div class="biz-name">全球出口业务</div><div class="biz-desc">产品出口40余个国家，覆盖北美、东南亚、澳洲等市场</div></div>
+    </div>
+</div>
+
+<!-- C. 资质与荣誉 -->
+<div class="collapsible-trigger" onclick="toggleCollapsible(this)">
+    <div class="ct-left">
+        <span class="ct-icon">C</span>
+        <span class="ct-title">资质与荣誉</span>
+        <span class="ct-badge">高新技术企业 | 独角兽 | 瞪羚企业 | A级纳税人</span>
+    </div>
+    <span class="ct-arrow">&#x25BC;</span>
+</div>
+<div class="collapsible-body">
+    <div class="badge-group">
+        <div class="level-label">国家级认定</div>
+        <span class="badge national">&#x1F3C6; 国家高新技术企业（GR202511003881，有效期至2028年）</span>
+        <span class="badge national">&#x1F984; 独角兽企业（2024-2027有效期）</span>
+        <span class="badge national">&#x1F3C3; 瞪羚企业（2025年认定）</span>
+        <span class="badge national">&#x1F4CB; A级纳税人（2020、2024、2025年度）</span>
+        <span class="badge national">&#x1F3C5; AAA级知名商标品牌（2024，中华商标协会）</span>
+        <span class="badge national">&#x1F3AF; 中国品牌500强（2022年第490位，品牌价值35.26亿）</span>
+        <span class="badge national">&#x1F3E0; 中国食品与健康示范企业（2022）</span>
+        <span class="badge national">&#x1F91D; 中国AAA级信用企业（2021）</span>
+        <span class="badge national">&#x2705; 中国诚信品牌（2020年度）</span>
+
+        <div class="level-label">市级认定</div>
+        <span class="badge municipal">&#x1F3DB; 首都文明单位（2021-2023届）</span>
+
+        <div class="level-label">国际奖项</div>
+        <span class="badge intl">&#x1F30D; iTQi国际顶级美味大奖（北海牧场酸奶，2020）</span>
+        <span class="badge intl">&#x1F30D; ADMEN国际大奖（2020，3项获奖）</span>
+    </div>
+</div>
+
+<!-- D. 近三年项目申请记录 -->
+<div class="collapsible-trigger" onclick="toggleCollapsible(this)">
+    <div class="ct-left">
+        <span class="ct-icon">D</span>
+        <span class="ct-title">近三年项目申请记录</span>
+        <span class="ct-badge">2024-2026 | 8项关键事件</span>
+    </div>
+    <span class="ct-arrow">&#x25BC;</span>
+</div>
+<div class="collapsible-body">
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="tl-year">2025年</div>
+            <div class="tl-title">国家高新技术企业认定（续期）</div>
+            <div class="tl-desc">获国家高新技术企业证书（GR202511003881），有效期至2028年</div>
+            <span class="tl-status approved">&#x2705; 已获批</span>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-year">2025年</div>
+            <div class="tl-title">瞪羚企业认定</div>
+            <div class="tl-desc">通过瞪羚企业认定，获政策支持及培育服务</div>
+            <span class="tl-status approved">&#x2705; 已获批</span>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-year">2025年</div>
+            <div class="tl-title">注册资本增资至50亿元</div>
+            <div class="tl-desc">注册资本由43.3亿元增至50亿元，增幅15.5%</div>
+            <span class="tl-status approved">&#x2705; 已完成</span>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-year">2025年</div>
+            <div class="tl-title">湖北咸宁 — 创新研究院共建</div>
+            <div class="tl-desc">与咸宁市政府共建创新研究院，投资2亿元，定位"一站式研发创新测试基地"</div>
+            <span class="tl-status approved">&#x2705; 已获批</span>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-year">2024年</div>
+            <div class="tl-title">独角兽企业认定（续期）</div>
+            <div class="tl-desc">通过独角兽企业认定，有效期2024-2027年</div>
+            <span class="tl-status approved">&#x2705; 已获批</span>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-year">2024年</div>
+            <div class="tl-title">AAA级知名商标品牌评定</div>
+            <div class="tl-desc">获中华商标协会AAA级知名商标品牌评定</div>
+            <span class="tl-status approved">&#x2705; 已获批</span>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-year">2026年</div>
+            <div class="tl-title">河南许昌工厂项目</div>
+            <div class="tl-desc">第7座自建工厂落地许昌，总投资10亿元，许昌市政府高水平协调支持</div>
+            <span class="tl-status in-progress">&#x23F3; 建设中</span>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-year">2026年</div>
+            <div class="tl-title">浙江淳安智能制造基地</div>
+            <div class="tl-desc">签约淳安智能制造基地，投资10亿元</div>
+            <span class="tl-status in-progress">&#x23F3; 已签约</span>
+        </div>
+    </div>
+</div>
+
+</div><!-- end .container -->
+
+<script>
+// 1. Collapsible toggle
+function toggleCollapsible(trigger) {
+    var body = trigger.nextElementSibling;
+    trigger.classList.toggle('open');
+    body.classList.toggle('open');
+}
+
+// 2. Navigation smooth scroll + active state
+document.querySelectorAll('.nav a').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        var target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});
+
+// 3. Table filter by level
+function filterTable(level) {
+    var rows = document.querySelectorAll('#projectTable tbody tr');
+    rows.forEach(function(row) {
+        if (level === 'all' || row.getAttribute('data-level') === level) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+    document.querySelectorAll('.filter-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+}
+
+// 4. Scroll Spy
+var sections = document.querySelectorAll('.section');
+var navLinks = document.querySelectorAll('.nav a');
+window.addEventListener('scroll', function() {
+    var scrollPos = window.scrollY + 150;
+    sections.forEach(function(section) {
+        if (section.offsetTop <= scrollPos && (section.offsetTop + section.offsetHeight) > scrollPos) {
+            navLinks.forEach(function(link) {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + section.id) {
+                    link.classList.add('active');
+                }
+            });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
